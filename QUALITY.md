@@ -21,3 +21,8 @@ Debian package checks are independent and do not rerun that suite. The
 subsequent `make coverage` validates the unchanged strict report and its
 source/toolchain/native-provider evidence; it never regenerates coverage.
 ARM64 runs the normal suite once and the same optimized package checks.
+
+The native workflow prepares the signed SDK and locked Cargo sources in
+a connected container without running tests, then verifies in the same
+image with networking disabled and Cargo offline. Both the launcher and
+the existing fixture guard require a separate, loopback-only namespace.

@@ -32,7 +32,7 @@ endif
 PCM_PROVIDER_DIR := $(SDK)/usr/lib/$(MULTIARCH)
 PCM_SDK_DSO := $(PCM_PROVIDER_DIR)/librptadv_gateway_pcm.so.1
 
-.PHONY: all quality lint static-analysis docs test coverage coverage-generate install install-check platform-verify debian-package-check dist clean
+.PHONY: all quality lint static-analysis docs prepare-native test coverage coverage-generate install install-check platform-verify debian-package-check dist clean
 all: $(SDK_STAMP)
 	cargo build --locked --release -p $(PACKAGE)
 
@@ -53,6 +53,9 @@ docs: $(SDK_STAMP)
 	mkdir -p build
 	doxygen Doxyfile
 	cargo doc --workspace --no-deps --locked
+
+prepare-native: $(SDK_STAMP)
+	cargo fetch --locked --target "$$(rustc -vV | sed -n 's/^host: //p')"
 
 test: $(SDK_STAMP)
 	cargo test --locked --workspace --all-targets --no-fail-fast
