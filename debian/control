@@ -1,0 +1,30 @@
+Source: rpt-advanced-echolink-gateway
+Section: hamradio
+Priority: optional
+Maintainer: Chris Peterson <cpeter1207@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), cargo (>= 1.88), rustc (>= 1.88), libclang-dev, libssl-dev, pkg-config,
+ librptadv-codec-dev (>= 0.1.0~alpha2) <!pkg.rpt-advanced-echolink-gateway.sdk>,
+ librptadv-gateway-pcm-dev (>= 0.1.0~alpha2-1) <!pkg.rpt-advanced-echolink-gateway.sdk>,
+ python3 <!nocheck>, iproute2 <!nocheck>, util-linux <!nocheck>,
+ librptadvecholink1 (>= 0.1.0~alpha4-1) <!nocheck !pkg.rpt-advanced-echolink-gateway.sdk>,
+ librptadv-codec-gsm1 (>= 0.1.0~alpha2) <!nocheck !pkg.rpt-advanced-echolink-gateway.sdk>,
+ librptadv-codec-speex1 (>= 0.1.0~alpha2) <!nocheck !pkg.rpt-advanced-echolink-gateway.sdk>,
+ librptadv-jitter-adapter1 (>= 0.1.0~alpha31-1) <!nocheck !pkg.rpt-advanced-echolink-gateway.sdk>,
+ librptadv-control-standalone-adapter1 (>= 0.1.0~alpha31-1) <!nocheck !pkg.rpt-advanced-echolink-gateway.sdk>
+Standards-Version: 4.7.2
+Homepage: https://github.com/cpeter1207/rpt-advanced-echolink-gateway
+Rules-Requires-Root: no
+
+Package: rpt-advanced-echolink-gateway
+Architecture: amd64 arm64
+Depends: ${misc:Depends}, ${shlibs:Depends},
+ librptadvecholink1 (>= 0.1.0~alpha4-1),
+ librptadv-gateway-pcm1 (>= 0.1.0~alpha2-1),
+ librptadv-codec-gsm1 (>= 0.1.0~alpha2),
+ librptadv-codec-speex1 (>= 0.1.0~alpha2),
+ librptadv-jitter-adapter1 (>= 0.1.0~alpha31-1),
+ librptadv-control-standalone-adapter1 (>= 0.1.0~alpha31-1)
+Description: supervised RPT Advanced EchoLink account worker
+ A station-authenticated Unix stream controls dormant preparation, activation,
+ rollback, observation and withdrawal. Both units are installed inactive.
+ An account grant supplies no QSO, routing or radio authority.

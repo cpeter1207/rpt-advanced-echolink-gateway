@@ -1,0 +1,25 @@
+[Unit]
+Description=RPT Advanced EchoLink Direct account worker
+
+[Service]
+Type=notify
+NotifyAccess=main
+TimeoutStartSec=20s
+WatchdogSec=20s
+TimeoutAbortSec=2s
+TimeoutStopSec=3s
+StandardInput=socket
+StandardOutput=null
+StandardError=journal
+ExecStart=/usr/libexec/rpt-advanced-echolink-gateway rpt-advanced /usr/lib/@MULTIARCH@/rpt_advanced
+DynamicUser=yes
+User=rpt-advanced-echolink
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+CapabilityBoundingSet=
+LimitCORE=0
+UMask=0077
