@@ -1,0 +1,8 @@
+rpt-advanced-echolink-gateway (0.1.0~alpha1-1) trixie; urgency=medium
+
+  * Install the EchoLink worker and station-only socket inactive.
+  * Retain Direct and standard Proxy with independently scoped credentials.
+  * Retain native accounts through reversible station activation.
+  * Use the released provider, common PCM SDK, codec, control and jitter libraries.
+
+ -- Chris Peterson <cpeter1207@users.noreply.github.com>  Tue, 15 Dec 2026 23:40:00 +0000
