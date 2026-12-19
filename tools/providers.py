@@ -11,7 +11,7 @@ ARCHIVE = "https://cpeter1207.github.io/USBRadioPlus"
 KEY_SHA256 = "5b02cd45e62d65e93541ad0ad3f55598cdd05f1a8c175f6407c018b72422524b"
 PROVIDERS = {
     "librptadv-codec-dev": "0.1.0~alpha2",
-    "librptadvecholink1": "0.1.0~alpha4-1",
+    "librptadvecholink1": "0.1.0~alpha5-1",
     "librptadv-gateway-pcm-dev": "0.1.0~alpha2-1",
     "librptadv-gateway-pcm1": "0.1.0~alpha2-1",
     "librptadv-codec-gsm1": "0.1.0~alpha2",

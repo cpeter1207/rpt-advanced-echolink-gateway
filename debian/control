@@ -6,7 +6,7 @@ Build-Depends: debhelper-compat (= 13), cargo (>= 1.88), rustc (>= 1.88), libcla
  librptadv-codec-dev (>= 0.1.0~alpha2) <!pkg.rpt-advanced-echolink-gateway.sdk>,
  librptadv-gateway-pcm-dev (>= 0.1.0~alpha2-1) <!pkg.rpt-advanced-echolink-gateway.sdk>,
  python3 <!nocheck>, iproute2 <!nocheck>, util-linux <!nocheck>,
- librptadvecholink1 (>= 0.1.0~alpha4-1) <!nocheck !pkg.rpt-advanced-echolink-gateway.sdk>,
+ librptadvecholink1 (>= 0.1.0~alpha5-1) <!nocheck !pkg.rpt-advanced-echolink-gateway.sdk>,
  librptadv-codec-gsm1 (>= 0.1.0~alpha2) <!nocheck !pkg.rpt-advanced-echolink-gateway.sdk>,
  librptadv-codec-speex1 (>= 0.1.0~alpha2) <!nocheck !pkg.rpt-advanced-echolink-gateway.sdk>,
  librptadv-jitter-adapter1 (>= 0.1.0~alpha31-1) <!nocheck !pkg.rpt-advanced-echolink-gateway.sdk>,
@@ -18,7 +18,7 @@ Rules-Requires-Root: no
 Package: rpt-advanced-echolink-gateway
 Architecture: amd64 arm64
 Depends: ${misc:Depends}, ${shlibs:Depends},
- librptadvecholink1 (>= 0.1.0~alpha4-1),
+ librptadvecholink1 (>= 0.1.0~alpha5-1),
  librptadv-gateway-pcm1 (>= 0.1.0~alpha2-1),
  librptadv-codec-gsm1 (>= 0.1.0~alpha2),
  librptadv-codec-speex1 (>= 0.1.0~alpha2),

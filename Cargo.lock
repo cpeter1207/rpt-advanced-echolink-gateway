@@ -605,7 +605,7 @@ dependencies = [
 
 [[package]]
 name = "rpt-advanced-echolink-gateway"
-version = "0.1.0-alpha1"
+version = "0.1.0-alpha2"
 dependencies = [
  "libloading",
  "nix",
@@ -631,7 +631,7 @@ dependencies = [
 
 [[package]]
 name = "rptadv-echo-ipc"
-version = "0.1.0-alpha1"
+version = "0.1.0-alpha2"
 dependencies = [
  "base64",
  "rtrb",
@@ -653,7 +653,7 @@ dependencies = [
 [[package]]
 name = "rptadv-json"
 version = "0.1.0-alpha25"
-source = "git+https://github.com/cpeter1207/rpt_advanced.git?rev=1c85ad8e1511d1f740bedb371cb1f15b1b60911a#1c85ad8e1511d1f740bedb371cb1f15b1b60911a"
+source = "git+https://github.com/cpeter1207/rpt_advanced.git?rev=ae366ea4fec7d1fd5d397ee31dae68bbc61ca37b#ae366ea4fec7d1fd5d397ee31dae68bbc61ca37b"
 dependencies = [
  "serde",
  "serde_json",
@@ -663,7 +663,7 @@ dependencies = [
 [[package]]
 name = "rptadv-peer-support"
 version = "0.1.0-alpha25"
-source = "git+https://github.com/cpeter1207/rpt_advanced.git?rev=1c85ad8e1511d1f740bedb371cb1f15b1b60911a#1c85ad8e1511d1f740bedb371cb1f15b1b60911a"
+source = "git+https://github.com/cpeter1207/rpt_advanced.git?rev=ae366ea4fec7d1fd5d397ee31dae68bbc61ca37b#ae366ea4fec7d1fd5d397ee31dae68bbc61ca37b"
 dependencies = [
  "base64",
  "chacha20poly1305",
@@ -691,7 +691,7 @@ dependencies = [
 [[package]]
 name = "rptadv-station-ipc"
 version = "0.1.0-alpha25"
-source = "git+https://github.com/cpeter1207/rpt_advanced.git?rev=1c85ad8e1511d1f740bedb371cb1f15b1b60911a#1c85ad8e1511d1f740bedb371cb1f15b1b60911a"
+source = "git+https://github.com/cpeter1207/rpt_advanced.git?rev=ae366ea4fec7d1fd5d397ee31dae68bbc61ca37b#ae366ea4fec7d1fd5d397ee31dae68bbc61ca37b"
 dependencies = [
  "rptadv-json",
  "rustix",

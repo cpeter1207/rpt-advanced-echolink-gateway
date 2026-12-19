@@ -7,7 +7,7 @@ test "$(dpkg-deb -f "$package" Version)" = "$(dpkg-parsechangelog -S Version)"
 test "$(dpkg-deb -f "$package" Architecture)" = "$(dpkg --print-architecture)"
 deps=$(dpkg-deb -f "$package" Depends)
 for dependency in \
-    'librptadvecholink1 (>= 0.1.0~alpha4-1)' \
+    'librptadvecholink1 (>= 0.1.0~alpha5-1)' \
     'librptadv-gateway-pcm1 (>= 0.1.0~alpha2-1)' \
     'librptadv-codec-gsm1 (>= 0.1.0~alpha2)' \
     'librptadv-codec-speex1 (>= 0.1.0~alpha2)' \

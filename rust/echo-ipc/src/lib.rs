@@ -1,7 +1,10 @@
 //! EchoLink selections and QSO admission. A control grant alone confers no audio access.
 use base64::{Engine, engine::general_purpose::STANDARD};
 use serde::{Deserialize, Serialize};
-use std::io::{self, ErrorKind, Write};
+use std::{
+    io::{self, ErrorKind, Write},
+    num::NonZeroU32,
+};
 use uuid::Uuid;
 use zeroize::Zeroizing;
 
@@ -29,6 +32,16 @@ pub struct Binding {
     pub label: u64,
 }
 
+pub const DEFAULT_RECEIVE_SILENCE_TIMEOUT_MS: NonZeroU32 = NonZeroU32::new(500).unwrap();
+
+fn default_receive_silence_timeout() -> NonZeroU32 {
+    DEFAULT_RECEIVE_SILENCE_TIMEOUT_MS
+}
+
+fn is_default_receive_silence_timeout(value: &NonZeroU32) -> bool {
+    *value == DEFAULT_RECEIVE_SILENCE_TIMEOUT_MS
+}
+
 /// Normalized network account settings; never contains credentials, paths or enable defaults.
 #[derive(Deserialize, Serialize, Clone)]
 #[serde(deny_unknown_fields)]
@@ -53,6 +66,12 @@ pub struct Direct {
     pub max_pending_handshakes: u32,
     pub heartbeat_interval_ms: u32,
     pub heartbeat_timeout_ms: u32,
+    /// Quiet interval after the last accepted voice, not connection heartbeat liveness.
+    #[serde(
+        default = "default_receive_silence_timeout",
+        skip_serializing_if = "is_default_receive_silence_timeout"
+    )]
+    pub receive_silence_timeout_ms: NonZeroU32,
     pub connect_timeout_ms: u32,
     pub directory_timeout_ms: u32,
     pub registration_refresh_ms: u32,
