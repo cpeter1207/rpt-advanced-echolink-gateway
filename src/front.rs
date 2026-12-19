@@ -218,7 +218,7 @@ impl Frontend {
         let native = crate::direct::visit_account(&key.label.to_string(), settings, |config| {
             // SAFETY: every span is borrowed synchronously and copied by the
             // checked provider. The authenticated frame is wiped after staging.
-            unsafe { accounts.prepare_gateway(config, directory, proxy, station, timing) }
+            unsafe { accounts.prepare_gateway_timed(config, directory, proxy, station, timing) }
         })?;
         let row = Row {
             station,

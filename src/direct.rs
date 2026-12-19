@@ -19,7 +19,7 @@ fn list(value: &[echo::ByteSpan]) -> echo::StringList {
 pub(crate) fn visit_account<T>(
     local: &str,
     settings: &Direct,
-    consume: impl FnOnce(&echo::AccountConfig) -> T,
+    consume: impl FnOnce(&echo::TimedAccountConfig) -> T,
 ) -> T {
     let servers: Vec<_> = settings
         .directory_servers
@@ -33,7 +33,7 @@ pub(crate) fn visit_account<T>(
         .proxy
         .as_ref()
         .map_or((0, "", 0), |p| (1, p.host.as_str(), p.port));
-    consume(&echo::AccountConfig {
+    let prefix = echo::AccountConfig {
         local_node: bytes(local),
         enabled: 1,
         node_number: settings.node_number,
@@ -81,5 +81,9 @@ pub(crate) fn visit_account<T>(
             deny: list(&deny),
         },
         ..echo::AccountConfig::default()
-    })
+    };
+    consume(&echo::TimedAccountConfig::new(
+        prefix,
+        settings.receive_silence_timeout_ms,
+    ))
 }

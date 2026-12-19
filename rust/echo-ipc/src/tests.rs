@@ -160,3 +160,20 @@ fn direct(bytes: &[u8]) -> CredentialSpans<'_> {
         proxy: None,
     }
 }
+
+#[test]
+fn receive_silence_is_a_positive_backward_compatible_numeric_setting() {
+    let old: Direct = serde_json::from_str(include_str!("../../../tests/direct.json")).unwrap();
+    assert_eq!(old.receive_silence_timeout_ms.get(), 500);
+    let mut wire = serde_json::to_value(&old).unwrap();
+    assert!(wire.get("receive_silence_timeout_ms").is_none());
+    wire["receive_silence_timeout_ms"] = serde_json::json!(680);
+    let settings: Direct = serde_json::from_value(wire.clone()).unwrap();
+    assert_eq!(settings.receive_silence_timeout_ms.get(), 680);
+    assert_eq!(
+        serde_json::to_value(settings).unwrap()["receive_silence_timeout_ms"],
+        680
+    );
+    wire["receive_silence_timeout_ms"] = serde_json::json!(0);
+    assert!(serde_json::from_value::<Direct>(wire).is_err());
+}
